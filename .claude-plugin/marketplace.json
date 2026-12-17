@@ -1,6 +1,6 @@
 {
   "name": "rex0220-plugin-authoring",
-  "description": "rex0220 の kintone プラグイン（項目書式）の設定を、Claude Code で作る・直す",
+  "description": "rex0220 の kintone プラグイン（項目書式、確認ダイアログ）の設定を、Claude Code で作る・直す",
   "owner": {
     "name": "rex0220",
     "url": "https://github.com/rex0220"
@@ -23,8 +23,29 @@
       ],
       "source": {
         "source": "archive",
-        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.2.0/field-format-authoring-plugin-0.2.0.zip",
-        "sha256": "05f15c4aa06f94a260475e69a3278cd9d76c00193c8e88b40441bbfa76f0a571"
+        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.0/field-format-authoring-plugin-0.3.0.zip",
+        "sha256": "19af0a17472f74c8db8f5422318782a067d21a66b0ed666dea90a5bc4bf899aa"
+      }
+    },
+    {
+      "name": "confirm-dialog",
+      "description": "kintone の確認ダイアログプラグイン（rex0220）の設定を、設定画面と同じ検査を通して作る・直す（cdlg_* のツールと、設定ファイルへの直接の書き込みを止めるフック）。kintone には読み取りだけ。取り込みと保存は利用者が設定画面で行う",
+      "author": {
+        "name": "rex0220"
+      },
+      "homepage": "https://github.com/rex0220/plugin-config-authoring-mcp",
+      "repository": "https://github.com/rex0220/plugin-config-authoring-mcp",
+      "license": "MIT",
+      "keywords": [
+        "kintone",
+        "確認ダイアログ",
+        "confirm-dialog",
+        "mcp"
+      ],
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.0/confirm-dialog-authoring-plugin-0.3.0.zip",
+        "sha256": "813733304d4f7f2d1b8bfbac841919e9d51aa122d1d6c576b1321c7d5429f5e0"
       }
     }
   ]
