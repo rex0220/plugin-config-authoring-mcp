@@ -23,8 +23,8 @@
       ],
       "source": {
         "source": "archive",
-        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.0/field-format-authoring-plugin-0.3.0.zip",
-        "sha256": "19af0a17472f74c8db8f5422318782a067d21a66b0ed666dea90a5bc4bf899aa"
+        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.1/field-format-authoring-plugin-0.3.1.zip",
+        "sha256": "1e6f89f82f92d5e34ba327482c5fbf348b6f0b0509dbd4b149eb67bd9078bb22"
       }
     },
     {
@@ -44,8 +44,8 @@
       ],
       "source": {
         "source": "archive",
-        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.0/confirm-dialog-authoring-plugin-0.3.0.zip",
-        "sha256": "813733304d4f7f2d1b8bfbac841919e9d51aa122d1d6c576b1321c7d5429f5e0"
+        "url": "https://github.com/rex0220/plugin-config-authoring-mcp/releases/download/v0.3.1/confirm-dialog-authoring-plugin-0.3.1.zip",
+        "sha256": "13fb5234a021ad5db3cbc498e602f7f65913a3f491ce82ad24fd9675e9ac9490"
       }
     }
   ]
