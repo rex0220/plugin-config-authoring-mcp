@@ -81,13 +81,13 @@ test("フック: モジュールがあり、設定ファイルの印が中核と
 test("marketplace: 製品ごとのプラグインを並べ、リリースの zip を sha256 で固定して指す（版は書かない）", () => {
   const sha256 = "0".repeat(64);
   // 並べるのは配布する製品だけ（対応の版がリリースされていない製品は出さない）
-  assert.deepEqual(releasedNames(), ["field-format"]);
+  assert.deepEqual(releasedNames(), ["field-format", "confirm-dialog"]);
   assert.ok(releasedNames().every((n) => productNames().includes(n)));
   const m = marketplace(releasedNames().map((name) => ({ plugin: pluginJson(name, "1.2.3"), sha256 })));
   assert.equal(m.name, "rex0220-plugin-authoring");
   assert.equal(m.name, MARKETPLACE_NAME);
   assert.deepEqual(m.plugins.map((p) => p.name), releasedNames());
-  assert.ok(m.description.includes("項目書式") && !m.description.includes("アプリ集計"), "説明に出すのは配布する製品だけ");
+  assert.ok(m.description.includes("項目書式") && m.description.includes("確認ダイアログ") && !m.description.includes("アプリ集計"), "説明に出すのは配布する製品だけ");
   for (const p of m.plugins) {
     assert.deepEqual(p.source, { source: "archive", url: `${REPO_URL}/releases/download/v1.2.3/${p.name}-authoring-plugin-1.2.3.zip`, sha256 });
     assert.equal(p.version, undefined, "版は plugin.json だけに書く");

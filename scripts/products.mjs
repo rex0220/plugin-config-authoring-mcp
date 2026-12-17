@@ -17,7 +17,7 @@ export const SUPPORT_URL = `${REPO_URL}/issues`;
 /** 利用者に見せる文（製品ごと） */
 const TEXTS = {
   // released: 配布する（marketplace とリリースに出す）か。kintone のプラグインの対応の版がリリースされてから true にする
-  // （アプリ集計は Ver.67 のリリースのときに。2026-11-22 Takashi「項目書式だけ」）。false でも、ビルド・試験・zip の検査は通す
+  // （2026-11-22 Takashi「項目書式だけ」で始め、確認ダイアログは 0.3.0 から。アプリ集計はまだ）。false でも、ビルド・試験・zip の検査は通す
   // icon: Claude Desktop の拡張機能の一覧のアイコン（白地に 1 文字。無いと display_name の先頭の字になる）
   aggregate: {
     keywords: ["kintone", "アプリ集計", "aggregate", "mcp"],
@@ -29,11 +29,11 @@ const TEXTS = {
     released: true,
     icon: "assets/icon-field-format.png"
   },
-  // 確認ダイアログは Ver.6 のリリースのときに true にする（アイコンもそのときに。白地に 1 文字）
+  // 確認ダイアログは Ver.6 のリリース（2026-12-17）の後、0.3.0 から配布する。アイコンは「確」
   "confirm-dialog": {
     keywords: ["kintone", "確認ダイアログ", "confirm-dialog", "mcp"],
-    released: false,
-    icon: null
+    released: true,
+    icon: "assets/icon-confirm-dialog.png"
   }
 };
 

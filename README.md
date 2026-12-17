@@ -3,8 +3,8 @@
 rex0220 の kintone プラグイン（計算式エンジンを使うもの）の設定を、AI が作る・直す・検査するための MCP サーバーです。
 
 - **コードは 1 つ、名前は製品ごと**。起動のときに `--plugin <名前>` で製品を 1 つ決め、その製品の名前でツールを出します。
-- 配布しているのは **項目書式**（`--plugin field-format` → `ffmt_*`。Ver.16 以降）。**アプリ集計**（`--plugin aggregate` → `agg_*`。Ver.67 以降）と**確認ダイアログ**（`--plugin confirm-dialog` → `cdlg_*`。Ver.6 以降）はコードに入っているが、それぞれのプラグインの版のリリースまで配布していない。
-- **kintone には何も書きません。** 読むのは項目定義とアプリの名前、`<頭>_pull` を呼んだときはアプリに保存されているそのプラグインの設定（どれも GET）。項目書式の `ffmt_try`（レコードを当てて確かめる）だけは、指定されたレコードも読みます（GET。読んだレコードそのものは返しません）。書くのは作業フォルダーのファイルだけで、設定画面への読み込みと保存は利用者が行います。
+- 配布しているのは **項目書式**（`--plugin field-format` → `ffmt_*`。Ver.16 以降）と **確認ダイアログ**（`--plugin confirm-dialog` → `cdlg_*`。Ver.6 以降。0.3.0 から）。**アプリ集計**（`--plugin aggregate` → `agg_*`。Ver.67 以降）はコードに入っているが、まだ配布していない。
+- **kintone には何も書きません。** 読むのは項目定義とアプリの名前、`<頭>_pull` を呼んだときはアプリに保存されているそのプラグインの設定（どれも GET）。確認ダイアログは、自アプリのプロセス管理の設定（ステータスとアクションの名前）も読みます。項目書式の `ffmt_try` と確認ダイアログの `cdlg_try`（レコードを当てて確かめる）だけは、指定されたレコードも読みます（GET。読んだレコードそのものは返しません）。書くのは作業フォルダーのファイルだけで、設定画面への読み込みと保存は利用者が行います。
 
 ## 入れ方
 
@@ -13,15 +13,16 @@ rex0220 の kintone プラグイン（計算式エンジンを使うもの）の
 ```
 /plugin marketplace add rex0220/plugin-config-authoring-mcp
 /plugin install field-format@rex0220-plugin-authoring
+/plugin install confirm-dialog@rex0220-plugin-authoring
 ```
 
-入れたら `/plugin configure field-format@rex0220-plugin-authoring` で、項目書式プラグインの zip と kintone の接続のファイルを絶対パスで指定し、Claude Code を起動し直します。
+使う製品だけを入れます。入れたら `/plugin configure field-format@rex0220-plugin-authoring`（確認ダイアログは `confirm-dialog@rex0220-plugin-authoring`）で、そのプラグインの zip と kintone の接続のファイルを絶対パスで指定し、Claude Code を起動し直します。
 
 **Claude Desktop**
 
-[リリースのページ](https://github.com/rex0220/plugin-config-authoring-mcp/releases)から `field-format-authoring-<版>.mcpb` をダウンロードしてダブルクリックし、拡張機能の設定で作業フォルダー・プラグインの zip・接続のファイルを指定します。
+[リリースのページ](https://github.com/rex0220/plugin-config-authoring-mcp/releases)から `field-format-authoring-<版>.mcpb`（確認ダイアログは `confirm-dialog-authoring-<版>.mcpb`）をダウンロードしてダブルクリックし、拡張機能の設定で作業フォルダー・プラグインの zip・接続のファイルを指定します。
 
-どちらも、準備ができているかは `ffmt_status` で確かめられます（「項目書式の準備ができているか確かめて」と頼む）。プライバシーポリシーは [PRIVACY.md](PRIVACY.md)、守っていることと利用者に守ってほしいことは [SECURITY.md](SECURITY.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md)。
+どちらも、準備ができているかは `ffmt_status`（確認ダイアログは `cdlg_status`）で確かめられます（「項目書式の準備ができているか確かめて」と頼む）。プライバシーポリシーは [PRIVACY.md](PRIVACY.md)、守っていることと利用者に守ってほしいことは [SECURITY.md](SECURITY.md)、変更履歴は [CHANGELOG.md](CHANGELOG.md)。
 
 ## しくみ
 
@@ -69,13 +70,22 @@ rex0220 の kintone プラグイン（計算式エンジンを使うもの）の
 - 項目書式の取り込み用のファイルは「共通の設定 + 項目の設定」だけです（テーブルの書式に使う kintone の内部番号は設定画面の中からしか取れないので、設定画面が取り込んで保存するときに作ります）。
 - `ffmt_try` を使うには、API トークンにレコードの閲覧の権限が要ります（`records` に自分で書いたレコードを渡すだけなら要りません）。
 
+確認ダイアログも同じ 11 個が `cdlg_*` の名前で出て、もう 1 つあります。
+
+| ツール | 内容 | 触る場所 |
+|---|---|---|
+| `cdlg_try` | 設定ファイルにレコードと場面（保存・アクション・ボタン）を当てて、どのダイアログがどの順にどんな字で出るか、キャンセルしたときの結果、通知を確かめる（レコードの指定は `ffmt_try` と同じ。1 回に 20 件まで）。`probes` で、設定に入れずに式の値だけを見ることもできる | kintone（GET。項目定義・プロセス管理と、指定されたレコード） |
+
+- 確認ダイアログでは、`cdlg_fields`（`preview: true`）・`cdlg_check`・`cdlg_export`・`cdlg_try` が、自アプリのプロセス管理の設定（動作テスト環境。有効か・ステータス・アクションの名前と元と先）も読みます。設定に書いたアクションがアプリにあるかを確かめるためです。ほかの製品では読みません。
+- `cdlg_try` が返すダイアログの本文（300 字まで。`html: true` のときは HTML も 4,000 字まで）と `probes` の値には、式が組み立てた項目の値が入ることがあります。
+
 ## 互換表（製品別）
 
 | 製品（Claude Code のプラグイン） | ツール | kintone のプラグインの版 | 契約の版 | この MCP |
 |---|---|---|---|---|
 | アプリ集計（`aggregate`） | `agg_*` | Ver.67 以降 | 1 | 0.1.0〜 |
 | 項目書式（`field-format`） | `ffmt_*` | Ver.16 以降 | 1 | 0.1.0〜 |
-| 確認ダイアログ（`confirm-dialog`） | `cdlg_*` | Ver.6 以降 | 1 | 0.3.0〜（未配布） |
+| 確認ダイアログ（`confirm-dialog`） | `cdlg_*` | Ver.6 以降 | 1 | 0.3.0〜 |
 
 - 条件は中核の表（`@rex0220/formula-authoring-tools/generic` の `GENERIC_PLUGINS`）が持ち、起動のたびに zip を確かめます（版が古い = `unsupported-version`、authoring API が無い = `no-api`、契約の版が合わない = `api-unsupported`、署名が合わない = `bad-signature`）。結果は `<頭>_status` に出ます
 - 「契約の版」は、プラグインの zip の authoring API の形の版（plugin-config-kit の `AUTHORING_CONTRACT_VERSION`）。プラグインの版が上がっても、契約の版が同じなら MCP はそのまま使えます
@@ -140,7 +150,7 @@ npm test        # ビルドしてから試験（アプリ集計の zip が隣の
 
 中核は npm の公開版を使います（`package.json` の `@rex0220/formula-authoring-tools`。版は固定）。まだ公開していない中核で試すときは、隣のリポジトリでビルドしてから `npm install --no-save ../formula-authoring/tools` で入れます（`package.json` と lockfile は変えない）。
 
-試験と配布物の検査は、kintone のプラグインの zip を使います（隣のフォルダーの `aggregate/dist/aggregate-plugin67.zip` と `field-format/dist/field-format-plugin16.zip`）。zip はこのリポジトリに入っていません。無いと、試験は zip を使う分を飛ばし、配布物の検査は止まります（検査は環境変数 `PCA_TEST_AGGREGATE_ZIP`・`PCA_TEST_FIELD_FORMAT_ZIP` でも指せます）。
+試験と配布物の検査は、kintone のプラグインの zip を使います（隣のフォルダーの `aggregate/dist/aggregate-plugin67.zip`・`field-format/dist/field-format-plugin16.zip`・`confirm-dialog/dist/confirm-dialog-plugin6.zip`）。zip はこのリポジトリに入っていません。無いと、試験は zip を使う分を飛ばし、配布物の検査は止まります（検査は環境変数 `PCA_TEST_AGGREGATE_ZIP`・`PCA_TEST_FIELD_FORMAT_ZIP`・`PCA_TEST_CONFIRM_DIALOG_ZIP` でも指せます）。
 
 ## ライセンス
 

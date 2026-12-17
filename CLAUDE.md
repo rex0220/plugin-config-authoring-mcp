@@ -26,10 +26,10 @@
 
 ## 配布の形（Claude Code のプラグインと Claude Desktop の .mcpb）
 
-- **配布する製品は `scripts/products.mjs` の `released`**（2026-11-22 Takashi「項目書式だけ」。アプリ集計は Ver.67 のリリースのときに true にする）。marketplace・リリース・記事に出すのは released の製品だけ。false の製品も、ビルド・試験・zip の検査は通す
+- **配布する製品は `scripts/products.mjs` の `released`**（2026-11-22 Takashi「項目書式だけ」。確認ダイアログは 0.3.0〈2026-12-17〉から。アプリ集計はまだ false）。marketplace・リリース・記事に出すのは released の製品だけ。false の製品も、ビルド・試験・zip の検査は通す
 - marketplace の名前は `rex0220-plugin-authoring`（同日。公開の後は変えない）
-- **Claude Desktop の .mcpb は `scripts/build-mcpb.mjs`**（製品ごと。アイコンは `assets/icon-<製品>.png` = 白地に 1 文字、512×512。項目書式は「書」）。検査は `npm run verify:mcpb`（manifest のツールの並びが本体の tools/list と同じ、任意の設定を入れない形でも起動する）。Desktop にフックは無い
-- 利用者に見せる文で「レコードは読まない」と書くのは、模擬の無い製品だけ（`readsNote`。項目書式は `ffmt_try` が読む）。PRIVACY.md・SECURITY.md も同じ
+- **Claude Desktop の .mcpb は `scripts/build-mcpb.mjs`**（製品ごと。アイコンは `assets/icon-<製品>.png` = 白地に 1 文字、512×512。項目書式は「書」、確認ダイアログは「確」。作り方は頭なしの Chrome で、白地・Hiragino Sans の 600・#333・高さの 64%）。検査は `npm run verify:mcpb`（manifest のツールの並びが本体の tools/list と同じ、任意の設定を入れない形でも起動する）。Desktop にフックは無い
+- 利用者に見せる文で「レコードは読まない」と書くのは、模擬の無い製品だけ（`readsNote`。項目書式は `ffmt_try`、確認ダイアログは `cdlg_try` が読む）。PRIVACY.md・SECURITY.md も同じ
 
 - 配るのは**製品ごとのプラグイン**（アプリ集計は `aggregate`）。`.claude-plugin/plugin.json` と `.mcp.json` はリポジトリに置かず、`scripts/products.mjs` が製品ごとに作る（名前・ツールの頭・zip の環境変数・扱う版は中核の表から取る。ここに書くのは利用者に見せる文だけ）
 - `npm run verify:plugin` = ビルド → `dist-plugin/<製品>-authoring-plugin-<版>.zip` と展開した形 `dist-plugin/<製品>/` → 検査。`dist-plugin/` はコミットしない
@@ -40,5 +40,5 @@
 
 ## ビルドと試験
 
-- 中核は npm の公開版に固定（2026-11-22 から。0.1.0 は `0.7.0`、0.2.0 は `0.8.0`、確認ダイアログを足した版〈0.3.0 の予定。未公開〉は `0.9.0`。それまでは `file:../formula-authoring/tools`）。**まだ公開していない中核で試すときは、隣でビルドして `npm install --no-save ../formula-authoring/tools`**（`package.json` と lockfile は変えない。公開したら版を上げて `npm install --save-dev --save-exact`、`npm run notices`）
+- 中核は npm の公開版に固定（2026-11-22 から。0.1.0 は `0.7.0`、0.2.0 は `0.8.0`、0.3.0（確認ダイアログを足した版）は `0.9.0`。それまでは `file:../formula-authoring/tools`）。**まだ公開していない中核で試すときは、隣でビルドして `npm install --no-save ../formula-authoring/tools`**（`package.json` と lockfile は変えない。公開したら版を上げて `npm install --save-dev --save-exact`、`npm run notices`）
 - `npm run check`（本体とフックの型）→ `npm test`（ビルドしてから試験）→ `claude plugin test .`（フック）。試験の材料は隣の `aggregate/dist/aggregate-plugin67.zip`
