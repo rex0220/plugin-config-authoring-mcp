@@ -122,10 +122,11 @@ test("確認ダイアログ: ツールは cdlg_ で出る。cdlg_try の入力�
     assert.deepEqual([s.plugin, s.zip.status, s.zip.pluginVersion, s.zip.signed], ["confirm-dialog", "ok", "6", true]);
     assert.match(await call("cdlg_docs"), /- howto: .*\n- spec: /);
     const spec = await call("cdlg_docs", { section: "spec" });
-    for (const word of ["SEL_CODE(担当者,\"array\")", "app.record.index.edit.submit", "MIN(数量)<=0", "probes", "TAGS_HTML", "`TAG(…)` だけを本文に書かない", "ESC_HTML", "既定の名称", "空の数値は 0 と同じ", "UINFO", "step.errorIcon", "onCancel", '"state": false'] ) assert.ok(spec.includes(word), word);
+    for (const word of ["SEL_CODE(担当者,\"array\")", "app.record.index.edit.submit", "MIN(数量)<=0", "probes", "TAGS_HTML", "`TAG(…)` だけを本文に書かない", "ESC_HTML", "表の値と見出しは HTML として読まれる", 'ARRAY("品名", ESC_HTML(品名))',"既定の名称", "空の数値は 0 と同じ", "UINFO", "step.errorIcon", "onCancel", '"state": false'] ) assert.ok(spec.includes(word), word);
     const howto = await call("cdlg_docs", { section: "howto" });
     assert.match(howto, /全置換.*一部置換.*追加/s);
     assert.match(howto, /最初はどれもチェックが外れている/);
+    assert.match(howto, /一度も保存していないアプリでも、設定画面には見本の行が 3 つ並んでいる/);
     await close();
     // 項目書式の入力と説明は変わらない（screens / fields / probes。scenes は無い）
     if (existsSync(FF_ZIP)) {
@@ -248,6 +249,8 @@ test("確認ダイアログ: プロセス管理を確かめる → 新しく作�
     assert.ok(ex.nextSteps.some((s) => /その名前のまま足されます/.test(s)) && !ex.nextSteps.some((s) => /名前が変わ/.test(s)), ex.nextSteps.join("\n"));
     assert.ok(ex.nextSteps.some((s) => /共通の設定（プラグイン有効・NOTE・説明・共通CSS・通知秒数・メニュー表示・運用環境に反映）は入っていません/.test(s)), ex.nextSteps.join("\n"));
     assert.ok(ex.nextSteps.some((s) => /warning の指摘があります/.test(s)));
+    // 設定を保存したことの無いアプリにも見本の行が 3 つある（「行が無ければどれでも同じ」と伝えさせない）
+    assert.ok(ex.nextSteps.some((s) => /一度も保存していないアプリでも、設定画面には見本の行が 3 つ/.test(s) && /「全置換」で見本の行を入れ替えて/.test(s)), ex.nextSteps.join("\n"));
     const env = JSON.parse(readFileSync(path.join(d.ws, ex.importFile), "utf8"));
     assert.deepEqual([env.pluginID, env.PluginVersion, env.appId, env.pluginInfos.map((x) => x.menu), "options" in env, "pluginEnable" in env], ["rex0220 Confirm dialog plugin", "6", 30, ["高額の確認", "承認の確認", "明細の概要"], false, false]);
     assert.deepEqual(Object.keys(env.statusByLid).sort(), ["en", "ja", "zh"]);

@@ -1,5 +1,10 @@
 # 変更履歴
 
+## 0.3.1
+
+- 確認ダイアログ: 設定を一度も保存していないアプリの設定画面にも見本の行が 3 つあることを、資料（howto）と `cdlg_export` の伝える文に書いた。そのアプリでは「全置換」で入れ替える（「追加」では見本の行が残る）。今までは、AI が「行が無ければどの取り込み方でも同じ」と伝えることがあった
+- 確認ダイアログ: `TABLE_HTML` の表の値と見出しが HTML として読まれること（記号の入りうる文字の項目は `ARRAY("品名", ESC_HTML(品名))` と書く）を資料（spec）に書いた
+
 ## 0.3.0
 
 - **確認ダイアログ**（rex0220 確認ダイアログプラグイン Ver.6 以降）を足した（`--plugin confirm-dialog` → `cdlg_*`）。Claude Code のプラグイン `confirm-dialog` と、Claude Desktop の `confirm-dialog-authoring-0.3.0.mcpb` で配る
